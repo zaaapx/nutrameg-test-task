@@ -583,6 +583,8 @@ h1, h2, h3, p { margin: 0; }
   .hero { min-height: calc(100% - 56px); }                   /* the first view fills the window, as it fills the screen in the frame */
   .stage { overflow: hidden; }
   .field, .cf input { font-size: 16px; }                      /* iOS zooms the page when a focused field has text under 16px */
+  /* The app follows the visible area: when the keyboard opens, the screen ends at the keyboard and the pinned button sits right above it. */
+  .app { position: fixed; top: 0; left: 0; width: 100%; height: var(--vvh, 100%); transform: translateY(var(--vvy, 0px)); }
 }
 
 /* additions */

@@ -600,6 +600,16 @@
   if (window.ResizeObserver) new ResizeObserver(fit).observe($("#stage")); else window.addEventListener("resize", fit);
   fit();
 
+  /* On a phone the keyboard covers the bottom of the page. Size the app to the visible area, so the pinned button stays above the keyboard. */
+  const vv = window.visualViewport, rootEl = document.documentElement;
+  const keyboard = () => {
+    if (!window.matchMedia("(max-width: 479px)").matches) { rootEl.style.removeProperty("--vvh"); rootEl.style.removeProperty("--vvy"); return; }
+    rootEl.style.setProperty("--vvh", Math.round(vv.height) + "px"); rootEl.style.setProperty("--vvy", Math.round(vv.offsetTop) + "px");
+    const a = document.activeElement;                       // keep the focused field in view inside the screen
+    if (a && /INPUT|TEXTAREA/.test(a.tagName) && a.closest("#screen") && vv.height < window.innerHeight - 80) a.scrollIntoView({ block: "center" });
+  };
+  if (vv) { vv.addEventListener("resize", keyboard); vv.addEventListener("scroll", keyboard); keyboard(); }
+
   /* a mouse can drag the carousels sideways, like a swipe */
   $("#phone").addEventListener("pointerdown", e => { const c = e.pointerType === "mouse" && e.target.closest(".carousel"); if (!c) return;
     const x0 = e.clientX, s0 = c.scrollLeft; c.style.scrollSnapType = "none";
