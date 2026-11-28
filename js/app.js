@@ -367,7 +367,7 @@
       <div class="methods">${payBtn("apple")}${btn("Try the card again", "goto", `data-id="46b"`)}${ter("Use another card", "newcard")}</div>`,
     exit: () => sheetHead("Before you go — what stopped you?", "45") + `<p class="body muted">Your price stays the same · <span data-timer></span> left</p>
       <div class="opts"><button class="opt" data-act="goto" data-id="47b">Not sure it will work for me</button><button class="opt" data-act="goto" data-id="46">Problem with payment</button><button class="opt" data-act="goto" data-id="47c">I want to think about it</button></div>
-      ${ter("Back to payment", "goto", `data-id="46"`)}`,
+      ${btn("Back to payment", "goto", `data-id="46"`)}`,
     "exit-guarantee": () => sheetHead("You can try it risk-free", "45") + `<div class="gblock"><header>${pic("seal")}30-day money back guarantee</header><p>Follow your plan for 30 days. If you don’t see visible results, we refund you in full. <a href="#" data-act="noop">Read the terms.</a></p></div>
       <div class="review"><header><span>[Name, date]</span>${stars()}</header>[Verified review with a typical result]</div>
       ${sum("Due today", money(plan().price), "total")}<p class="body">${fromLine()}</p>${btn("Continue to payment", "goto", `data-id="46"`)}`,
@@ -540,6 +540,8 @@
     sc.innerHTML = S[s.type](s); sc.scrollTop = top;
     renderOverlay(s, false); renderNotes(s); renderNav(); sync();
     if (MOUNT[s.type]) MOUNT[s.type](s);
+    sc.classList.remove("is-long");                          // a screen that scrolls keeps 24px under its last block
+    if (sc.scrollHeight > sc.clientHeight + 1) { sc.classList.add("is-long"); sc.scrollTop = top; }
     try { history.replaceState(null, "", "#" + s.id); } catch (e) { /* file:// in some browsers */ }
   }
 

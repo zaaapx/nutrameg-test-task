@@ -86,7 +86,6 @@ h1, h2, h3, p { margin: 0; }
 .statusbar__sys { display: flex; align-items: center; gap: 6px; }
 .island { position: absolute; top: 11px; left: 50%; width: 126px; height: 37px; margin-left: -63px; border-radius: 19px; background: #000; }
 .island::after { content: ""; position: absolute; right: 13px; top: 13px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #27304d, #0a0c14 62%); }
-.homebar { position: absolute; left: 50%; bottom: 8px; z-index: 26; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #0b0b0d; opacity: .88; pointer-events: none; }
 .phone.is-dim .statusbar { color: #fff; }
 
 .notes { overflow-y: auto; padding: 20px 20px 48px; background: #fff; border-left: 1px solid var(--line); }
@@ -124,7 +123,8 @@ h1, h2, h3, p { margin: 0; }
 .screen::-webkit-scrollbar { display: none; }
 
 /* Quiz header component: 12px on every side, 12px between rows. Sections 110, Logo only 56, Steps 74. */
-.hd { flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
+/* The header stays at the top while a long screen scrolls, so Back and the progress are always in reach. */
+.hd { position: sticky; top: 0; z-index: 5; flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; background: var(--bg-page); }
 .hd__row { display: flex; align-items: center; min-height: 32px; }
 .logo { flex: 1; min-width: 0; width: 100%; height: 32px; object-fit: cover; }   /* the logo fills the row height and is cropped at the sides, as the image fill in the header component */
 .back { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 42px; border: 0; background: none; padding: 12px 4px 12px 0; font-size: 12px; line-height: 1.5; font-weight: 900; color: var(--text); }
@@ -142,6 +142,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* Content column: 16px side margins (358px wide), 24px between blocks; 16px under a quiz header, 32px under a logo or steps header. */
 .content { --gap: 24px; flex: 1 0 auto; display: flex; flex-direction: column; gap: var(--gap); padding: 16px 16px 8px; }
+.is-long .content:not(:has(.cta)) { padding-bottom: 24px; }   /* a long screen without a pinned bar (26 and 30 before the first answer): the last block keeps 24px from the bottom edge */
 .content > :has(+ .cta) { margin-bottom: calc(-1 * var(--gap, 24px)); }   /* no gap before the pinned bar: on a long screen the last block ends where the bar starts, as in Figma */
 .hd--logo + .content, .hd--steps + .content { padding-top: 32px; }
 .content > img { align-self: center; }
@@ -573,7 +574,7 @@ h1, h2, h3, p { margin: 0; }
   .stage { padding: 0; }
   .fit { width: 100% !important; height: 100% !important; }
   .device { position: relative; width: 100%; height: 100%; border-radius: 0; background: none; box-shadow: none; transform: none !important; }
-  .device::before, .device__btn, .statusbar, .homebar { display: none; }
+  .device::before, .device__btn, .statusbar { display: none; }
   .phone { position: relative; left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; }
   .screen { inset: 0; }
   .sheet { max-height: 94%; padding-bottom: 24px; }
