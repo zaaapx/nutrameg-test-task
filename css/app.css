@@ -169,8 +169,8 @@ h1, h2, h3, p { margin: 0; }
 .btn--ter { background: #fff; border-color: var(--brand-strong); color: var(--text); font-weight: 500; box-shadow: none; }
 .btn--sm { width: auto; min-height: 36px; padding: 8px; font-size: 12px; }
 /* The primary action of a screen is pinned to the bottom edge: it sits there when the content is short and the content scrolls under it when it is long. */
-.cta { position: sticky; bottom: 0; z-index: 4; margin: auto -16px -8px; padding: 16px 24px 24px; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(225, 255, 249, 0), var(--bg-page)); }      /* Pinned bar component: 104px, 16/24/24/24 padding, fade from clear to the page colour */
+.cta { position: sticky; bottom: 0; z-index: 4; margin: auto -16px -8px; padding: 16px 36px 24px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(225, 255, 249, 0), var(--bg-page)); }      /* Pinned bar component: 104px, 16/36/24/36 padding, fade from clear to the page colour */
 .cta > * { pointer-events: auto; }
 .cta--screen { margin: auto 0 0; }                          /* the landing: the bar is a child of the screen, after the footer */
 .yesno { display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
