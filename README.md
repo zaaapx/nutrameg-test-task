@@ -86,10 +86,14 @@ To change copy or a note, edit `js/flow.js` or the template of the screen in `js
 
 ## In sync with Figma
 
-The screens follow the updated-flow page of the Figma file as of 28 Nov 2026: 390 × 844, 16 px side
-margins, 24 px between blocks, the Quiz header (110 px with sections, 56 px logo only, 74 px with the four-step bar),
-the 104 px Pinned bar, 14 px button labels, and the component sizes of the library (Option card 64, Unit field,
+The screens follow the updated-flow page of the Figma file as of 29 Nov 2026: 390 × 844, 16 px side
+margins, 24 px between blocks, the Quiz header (110 px with sections, 56 px logo only, 74 px with the four-step bar;
+it stays at the top while a long screen scrolls), the 104 px Pinned bar with 36 px side margins (it sits right above
+the keyboard on a phone), 14 px button labels, and the component sizes of the library (Option card 64, Unit field,
 Segmented control 318, Plan card, Promo banner, sheets).
+
+Figma variables carry their CSS names in Dev Mode (`var(--background-page)`, `var(--space-16)` …): the variable
+path with `/` replaced by `-`.
 
 Where the prototype differs from the mockups on purpose:
 
