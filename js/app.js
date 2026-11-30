@@ -605,9 +605,22 @@
   const keyboard = () => {
     if (!window.matchMedia("(max-width: 479px)").matches) { rootEl.style.removeProperty("--vvh"); rootEl.style.removeProperty("--vvy"); return; }
     rootEl.style.setProperty("--vvh", Math.round(vv.height) + "px"); rootEl.style.setProperty("--vvy", Math.round(vv.offsetTop) + "px");
-    const a = document.activeElement;                       // keep the focused field in view inside the screen
-    if (a && /INPUT|TEXTAREA/.test(a.tagName) && a.closest("#screen") && vv.height < window.innerHeight - 80) a.scrollIntoView({ block: "center" });
+    reveal();
   };
+  /* Keep the focused field visible between the sticky header and the pinned button. iOS does not do this for a field inside a scrolling block,
+     and the keyboard finishes opening after focus, so check again after layout settles. */
+  const reveal = () => {
+    const a = document.activeElement, sc = $("#screen");
+    if (!a || !/INPUT|TEXTAREA/.test(a.tagName) || !sc || !sc.contains(a)) return;
+    requestAnimationFrame(() => {
+      const r = a.getBoundingClientRect(), s = sc.getBoundingClientRect(), hd = $(".hd", sc), cta = $(".cta", sc);
+      const top = (hd ? hd.getBoundingClientRect().bottom : s.top) + 12;
+      const bottom = Math.min(s.bottom, cta && !cta.contains(a) ? cta.getBoundingClientRect().top : s.bottom) - 12;
+      if (r.top >= top && r.bottom <= bottom) return;
+      sc.scrollTop += r.top - top - Math.max(0, (bottom - top - r.height) / 3);   // the field sits in the upper third of the free space
+    });
+  };
+  $("#phone").addEventListener("focusin", () => { if (window.matchMedia("(max-width: 479px)").matches) [0, 150, 400, 700].forEach(t => setTimeout(reveal, t)); });
   if (vv) { vv.addEventListener("resize", keyboard); vv.addEventListener("scroll", keyboard); keyboard(); }
 
   /* a mouse can drag the carousels sideways, like a swipe */
